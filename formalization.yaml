@@ -1,0 +1,108 @@
+version: v0.4
+project:
+  name: Common divisors of three deleted repunits
+  description: >-
+    A common divisor of three base-b repunits with one digit removed from each
+    satisfies a bound depending only on the row and column widths. An lcm
+    refinement incorporates arbitrary common spacings of the two coordinates.
+    A separate divisibility statement treats a single column. A rectangle contains at most two hits beyond the width bound.
+  authors: [Ranbaixin]
+  responsible_maintainers: [Ranbaixin]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A07, 11A63]
+sources:
+  - title: Common divisors of three deleted repunits
+    type: original-proof
+    location: README.md, Sections 1 to 3
+    relationship: other
+    note: Local proof of the common divisor and lcm bounds. No priority claim is made for the determinant method.
+  - title: Composite repunits and near-repunit primes across arbitrary bases
+    authors: [何沛轩]
+    type: web discussion
+    id: https://mathoverflow.net/questions/516812/composite-repunits-and-near-repunit-primes-across-arbitrary-bases
+    relationship: background
+    note: Motivates the family of deleted repunits. The existence of a prime deletion in every base is outside this formalization.
+  - title: "The near-repunit primes, Journal of Recreational Mathematics 27 (1995), 35–41"
+    type: "other"
+    authors: ["C. K. Caldwell", "H. Dubner"]
+    location: "https://oeis.org/A105992"
+    relationship: "background"
+    note: "Bibliographic reference for the decimal setting. The full text was not used in the proof."
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/4adaf44a0c9d323b6766f7f2655269c9e4fae6ea/reductions/mo-516812.R2.H1.R1.lean
+    relationship: independent
+    note: PR 280540 studies presieving and perfect powers within rows. The present bounds compare a common divisor across three rows and use no code from that reduction.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/23d0a7a82e6e1b641bd4ab8a793f6380272e9b56/reductions/mo-516812.R1.H2.R1.lean
+    relationship: independent
+    note: PR 286905 treats coprimality and dyadic obstructions to primality at one digit. The present simultaneous divisibility bounds import only Mathlib.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/b27a061b5dc432a246195d88d9cb028f3af72df5/statements/mo-516812.lean
+    relationship: independent
+    note: PR 69385. The Lean statement of the motivating question. Here R takes the base first. No definitions are imported from that project.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/ecbd1439661041f20cafe283cae79eefe236a006/reductions/mo-516812.R1.lean
+    relationship: independent
+    note: PR 113816. The reduction separates prime deletions from simultaneous primality and supplies small-base examples. The present result bounds repeated divisors in a rectangle.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/fe8473bffcf3631c86ce652cc39060e5de425ec4/reductions/mo-516812.R2.lean
+    relationship: independent
+    note: PR 244375. The reduction treats even lengths and distinguishes base parity. The identical file was also proposed in closed PRs 227582, 229586 and 229714. The present theorem applies to any length.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/c932f83236882b551aaa9b49f17318252a2bcf9d/reductions/mo-516812.R1.H1.R1.lean
+    relationship: independent
+    note: PR 292929. The reduction treats the boundary base 19 separately in a prime-existence branch. The present bounds concern all bases.
+status:
+  scope: The three statements of Section 1, including the zero-width case. Section 3 bounds the number of hits by two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NearRepunit.three_deletions_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: NearRepunit.one_column
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: NearRepunit.common_divisor_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: NearRepunit.rectangle_card
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (max)"]
+      framework: OpenAI Codex
+      tool_setup: Lean 4.35.0 and pinned Mathlib, tested in an offline sandbox.
+      prompting_notes: An agent developed the mathematical proof, wrote the formalization and prepared the exposition under the direction of Ranbaixin.
+fidelity:
+  divergences: The motivation concerns a prime among internal deletions of composite repunits. The four targets concern simultaneous divisibility, allow the leading position, and impose no compositeness condition. The one-column theorem also allows natural bases and nonnegative row gaps.
+review:
+  status: self-assessed
+  notes: Local Lean axiom checks cover all four results. The separate comparison challenge has four intentional proof holes. No human peer review is claimed.
+alignment:
+  namespace: NearRepunit
+  statements:
+    - source: README.md, Section 1, three_deletions_bound
+      lean: NearRepunit.three_deletions_bound
+      module: Solution
+      status: proved
+    - source: README.md, Section 1, one_column
+      lean: NearRepunit.one_column
+      module: Solution
+      status: proved
+    - source: README.md, Section 1, common_divisor_bound
+      lean: NearRepunit.common_divisor_bound
+      module: Solution
+      status: proved
+    - source: README.md, Section 3, rectangle_card
+      lean: NearRepunit.rectangle_card
+      module: Solution
+      status: proved

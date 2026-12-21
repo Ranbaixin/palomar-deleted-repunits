@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NearRepunit.three_deletions_bound",
+    "NearRepunit.one_column",
+    "NearRepunit.common_divisor_bound",
+    "NearRepunit.rectangle_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
